@@ -17,387 +17,86 @@
     }
 
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       min-height: 100vh;
       color: var(--ink);
       font-family: Georgia, "Times New Roman", serif;
-      background:
-        radial-gradient(ellipse at 50% 42%, #125b42 0%, #083e30 55%, #041e19 100%);
+      background: radial-gradient(ellipse at 50% 42%, #125b42 0%, #083e30 55%, #041e19 100%);
     }
-
     button { font: inherit; }
-
-    .screen {
-      min-height: 100vh;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
+    .screen { min-height: 100vh; display: none; align-items: center; justify-content: center; padding: 24px; }
     .screen.active { display: flex; }
-
     .menu-card {
-      width: min(660px, 100%);
-      padding: 48px 36px;
-      text-align: center;
-      border: 2px solid var(--gold-dark);
-      border-radius: 24px;
+      width: min(660px, 100%); padding: 48px 36px; text-align: center;
+      border: 2px solid var(--gold-dark); border-radius: 24px;
       background: linear-gradient(145deg, rgba(7, 42, 33, .97), rgba(2, 20, 17, .98));
       box-shadow: 0 0 60px #0009, inset 0 0 35px #d4ad3b12;
     }
-
-    .eyebrow {
-      color: var(--gold);
-      letter-spacing: .35em;
-      text-transform: uppercase;
-      font: 700 12px Arial, sans-serif;
-    }
-
-    h1 {
-      margin: 10px 0 4px;
-      color: var(--gold);
-      font-size: clamp(42px, 9vw, 76px);
-      letter-spacing: .06em;
-      text-shadow: 0 4px 0 #583b13, 0 0 26px #e6bf5b55;
-    }
-
-    .subtitle {
-      margin: 0 0 30px;
-      color: var(--muted);
-      font-style: italic;
-      font-size: 19px;
-    }
-
-    .menu-info {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 24px 0;
-    }
-
-    .info-pill {
-      padding: 10px 16px;
-      border: 1px solid #d5b75b66;
-      border-radius: 99px;
-      color: #f2e5b7;
-      background: #ffffff08;
-      font: 13px Arial, sans-serif;
-    }
-
+    .eyebrow { color: var(--gold); letter-spacing: .35em; text-transform: uppercase; font: 700 12px Arial, sans-serif; }
+    h1 { margin: 10px 0 4px; color: var(--gold); font-size: clamp(42px, 9vw, 76px); letter-spacing: .06em; text-shadow: 0 4px 0 #583b13, 0 0 26px #e6bf5b55; }
+    .subtitle { margin: 0 0 30px; color: var(--muted); font-style: italic; font-size: 19px; }
+    .menu-info { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 24px 0; }
+    .info-pill { padding: 10px 16px; border: 1px solid #d5b75b66; border-radius: 99px; color: #f2e5b7; background: #ffffff08; font: 13px Arial, sans-serif; }
     .primary, .secondary, .action {
-      border: 1px solid #ffeb9b;
-      border-radius: 10px;
-      color: #241a08;
-      background: linear-gradient(#ffe69a, #c99a3f);
-      box-shadow: 0 4px 0 #76521e, 0 8px 18px #0005;
-      cursor: pointer;
-      font-weight: bold;
-      transition: transform .12s, filter .12s;
+      border: 1px solid #ffeb9b; border-radius: 10px; color: #241a08;
+      background: linear-gradient(#ffe69a, #c99a3f); box-shadow: 0 4px 0 #76521e, 0 8px 18px #0005;
+      cursor: pointer; font-weight: bold; transition: transform .12s, filter .12s;
     }
-
-    .primary {
-      padding: 15px 38px;
-      font-size: 18px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .primary:hover, .action:hover, .secondary:hover {
-      filter: brightness(1.12);
-      transform: translateY(-2px);
-    }
-
-    .menu-note {
-      margin-top: 24px;
-      color: #a9beb0;
-      font: 12px/1.6 Arial, sans-serif;
-    }
-
-    .game-screen {
-      width: 100%;
-      max-width: 1280px;
-      min-height: 100vh;
-      margin: auto;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      border: 1px solid #d1ad4f55;
-      border-radius: 14px;
-      background: #061f19c9;
-      box-shadow: 0 8px 24px #0004;
-    }
-
-    .brand {
-      color: var(--gold);
-      font-size: 20px;
-      font-weight: bold;
-      letter-spacing: .08em;
-    }
-
-    .top-controls { display: flex; align-items: center; gap: 10px; }
-
-    .bankroll {
-      color: var(--gold);
-      font: bold 16px Arial, sans-serif;
-      white-space: nowrap;
-    }
-
-    .secondary {
-      padding: 9px 13px;
-      border-radius: 8px;
-      font: bold 12px Arial, sans-serif;
-    }
-
+    .primary { padding: 15px 38px; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; }
+    .primary:hover, .action:hover, .secondary:hover { filter: brightness(1.12); transform: translateY(-2px); }
+    .menu-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .menu-actions .secondary { padding: 11px 15px; }
+    .menu-note { margin-top: 24px; color: #a9beb0; font: 12px/1.6 Arial, sans-serif; }
+    .game-screen { width: 100%; max-width: 1280px; min-height: 100vh; margin: auto; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid #d1ad4f55; border-radius: 14px; background: #061f19c9; box-shadow: 0 8px 24px #0004; }
+    .brand { color: var(--gold); font-size: 20px; font-weight: bold; letter-spacing: .08em; }
+    .top-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .bankroll { color: var(--gold); font: bold 16px Arial, sans-serif; white-space: nowrap; }
+    .secondary { padding: 9px 13px; border-radius: 8px; font: bold 12px Arial, sans-serif; }
+    .credit-status { color: #ffe8a0; text-align: center; font: 13px/1.5 Arial, sans-serif; }
     .table {
-      position: relative;
-      flex: 1;
-      min-height: 520px;
-      overflow: hidden;
-      display: grid;
-      grid-template-rows: 1fr auto 1fr;
-      align-items: center;
-      padding: 22px;
-      border: 10px solid #402314;
-      border-radius: 48% / 18%;
-      outline: 2px solid #b98b3e;
-      background:
-        radial-gradient(ellipse at 50% 48%, #137554 0%, var(--felt) 55%, var(--felt-dark) 100%);
+      position: relative; flex: 1; min-height: 520px; overflow: hidden; display: grid;
+      grid-template-rows: 1fr auto 1fr; align-items: center; padding: 22px; border: 10px solid #402314;
+      border-radius: 48% / 18%; outline: 2px solid #b98b3e;
+      background: radial-gradient(ellipse at 50% 48%, #137554 0%, var(--felt) 55%, var(--felt-dark) 100%);
       box-shadow: inset 0 0 0 3px #d9b35988, inset 0 0 70px #001c15aa, 0 18px 40px #0007;
     }
-
-    .table::before {
-      content: "";
-      position: absolute;
-      inset: 9% 8%;
-      border: 1px solid #f1d77d50;
-      border-radius: 48% / 20%;
-      pointer-events: none;
-    }
-
-    .table-label {
-      position: absolute;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: #f2d879b8;
-      font: 700 11px Arial, sans-serif;
-      letter-spacing: .35em;
-      white-space: nowrap;
-    }
-
-    .hand-area {
-      position: relative;
-      z-index: 1;
-      min-height: 150px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-    }
-
-    .hand-title {
-      color: #e4d8a8;
-      font: 700 12px Arial, sans-serif;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-    }
-
-    .cards {
-      min-height: 104px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 9px;
-      flex-wrap: wrap;
-    }
-
-    .card {
-      width: 70px;
-      height: 100px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 7px;
-      border-radius: 8px;
-      color: #171717;
-      background: linear-gradient(135deg, #fff, #e9e5d9);
-      box-shadow: 0 6px 12px #00170f99;
-      animation: deal .25s ease-out both;
-      font: bold 18px Georgia, serif;
-    }
-
-    @keyframes deal {
-      from { opacity: 0; transform: translateY(-14px) rotate(-5deg); }
-      to { opacity: 1; transform: translateY(0) rotate(0); }
-    }
-
+    .table::before { content: ""; position: absolute; inset: 9% 8%; border: 1px solid #f1d77d50; border-radius: 48% / 20%; pointer-events: none; }
+    .table-label { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); color: #f2d879b8; font: 700 11px Arial, sans-serif; letter-spacing: .35em; white-space: nowrap; }
+    .hand-area { position: relative; z-index: 1; min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; }
+    .hand-title { color: #e4d8a8; font: 700 12px Arial, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+    .cards { min-height: 104px; display: flex; justify-content: center; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .card { width: 70px; height: 100px; display: flex; flex-direction: column; justify-content: space-between; padding: 7px; border-radius: 8px; color: #171717; background: linear-gradient(135deg, #fff, #e9e5d9); box-shadow: 0 6px 12px #00170f99; animation: deal .25s ease-out both; font: bold 18px Georgia, serif; }
+    @keyframes deal { from { opacity: 0; transform: translateY(-14px) rotate(-5deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
     .card.red { color: #c52f39; }
-
-    .card .corner-bottom {
-      align-self: flex-end;
-      transform: rotate(180deg);
-    }
-
-    .card .suit-large {
-      align-self: center;
-      font-size: 29px;
-    }
-
-    .card.back {
-      color: white;
-      border: 3px solid #fff;
-      background:
-        repeating-linear-gradient(45deg, #173b75 0 5px, #d7bd6a 5px 7px);
-    }
-
-    .score {
-      min-width: 95px;
-      padding: 5px 11px;
-      border: 1px solid #e8cf7855;
-      border-radius: 99px;
-      color: #fff3bf;
-      background: #003525a8;
-      text-align: center;
-      font: bold 13px Arial, sans-serif;
-    }
-
-    .divider {
-      position: relative;
-      z-index: 1;
-      width: min(580px, 80%);
-      height: 1px;
-      margin: 0 auto;
-      background: linear-gradient(90deg, transparent, #e3c66888, transparent);
-    }
-
-    .message {
-      position: absolute;
-      z-index: 3;
-      top: 50%;
-      left: 50%;
-      width: min(80%, 450px);
-      padding: 12px 18px;
-      transform: translate(-50%, -50%);
-      border: 1px solid #f5dc82aa;
-      border-radius: 10px;
-      color: #fff0b4;
-      background: #05251fe8;
-      text-align: center;
-      font-size: 17px;
-      box-shadow: 0 8px 25px #0008;
-      pointer-events: none;
-    }
-
+    .card .corner-bottom { align-self: flex-end; transform: rotate(180deg); }
+    .card .suit-large { align-self: center; font-size: 29px; }
+    .card.back { color: white; border: 3px solid #fff; background: repeating-linear-gradient(45deg, #173b75 0 5px, #d7bd6a 5px 7px); }
+    .score { min-width: 95px; padding: 5px 11px; border: 1px solid #e8cf7855; border-radius: 99px; color: #fff3bf; background: #003525a8; text-align: center; font: bold 13px Arial, sans-serif; }
+    .divider { position: relative; z-index: 1; width: min(580px, 80%); height: 1px; margin: 0 auto; background: linear-gradient(90deg, transparent, #e3c66888, transparent); }
+    .message { position: absolute; z-index: 3; top: 50%; left: 50%; width: min(80%, 450px); padding: 12px 18px; transform: translate(-50%, -50%); border: 1px solid #f5dc82aa; border-radius: 10px; color: #fff0b4; background: #05251fe8; text-align: center; font-size: 17px; box-shadow: 0 8px 25px #0008; pointer-events: none; }
     .message.hidden { display: none; }
-
-    .bottom-panel {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 16px;
-      padding: 12px 16px;
-      border: 1px solid #d1ad4f55;
-      border-radius: 14px;
-      background: #061f19d9;
-    }
-
-    .bet-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #d8e6d9;
-      font: 14px Arial, sans-serif;
-    }
-
-    .bet-value {
-      color: var(--gold);
-      font-weight: bold;
-      font-size: 18px;
-    }
-
-    .chip-tray {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .chip {
-      position: relative;
-      width: 48px;
-      height: 48px;
-      border: 4px dashed #fff;
-      border-radius: 50%;
-      color: white;
-      box-shadow: 0 4px 9px #0008, inset 0 0 0 2px #ffffff66;
-      cursor: pointer;
-      font: bold 12px Arial, sans-serif;
-      transition: transform .12s;
-    }
-
+    .bottom-panel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 12px 16px; border: 1px solid #d1ad4f55; border-radius: 14px; background: #061f19d9; }
+    .bet-box { display: flex; align-items: center; gap: 10px; color: #d8e6d9; font: 14px Arial, sans-serif; flex-wrap: wrap; }
+    .bet-value { color: var(--gold); font-weight: bold; font-size: 18px; }
+    .chip-tray { display: flex; justify-content: center; gap: 8px; }
+    .chip { position: relative; width: 48px; height: 48px; border: 4px dashed #fff; border-radius: 50%; color: white; box-shadow: 0 4px 9px #0008, inset 0 0 0 2px #ffffff66; cursor: pointer; font: bold 12px Arial, sans-serif; transition: transform .12s; }
     .chip:hover { transform: translateY(-5px) scale(1.05); }
     .chip[data-value="10"] { background: #2866d4; }
     .chip[data-value="25"] { background: #19824c; }
     .chip[data-value="50"] { background: #c93636; }
     .chip[data-value="100"] { background: #242424; }
-
-    .actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .action {
-      min-width: 86px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font: bold 13px Arial, sans-serif;
-    }
-
-    .action.green {
-      color: white;
-      border-color: #69d7a1;
-      background: linear-gradient(#1b9c68, #086143);
-      box-shadow: 0 4px 0 #03402c;
-    }
-
-    .action.red {
-      color: white;
-      border-color: #ff9a9a;
-      background: linear-gradient(#ce4a4a, #8b2222);
-      box-shadow: 0 4px 0 #591717;
-    }
-
-    .action:disabled, .chip:disabled {
-      cursor: not-allowed;
-      filter: grayscale(.7);
-      opacity: .48;
-      transform: none;
-    }
-
-    .status-line {
-      min-height: 18px;
-      color: #b9d1c0;
-      text-align: center;
-      font: 12px Arial, sans-serif;
-    }
-
+    .actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .action { min-width: 86px; padding: 10px 12px; border-radius: 8px; font: bold 13px Arial, sans-serif; }
+    .action.green { color: white; border-color: #69d7a1; background: linear-gradient(#1b9c68, #086143); box-shadow: 0 4px 0 #03402c; }
+    .action.red { color: white; border-color: #ff9a9a; background: linear-gradient(#ce4a4a, #8b2222); box-shadow: 0 4px 0 #591717; }
+    .action:disabled, .chip:disabled, .secondary:disabled { cursor: not-allowed; filter: grayscale(.7); opacity: .48; transform: none; }
+    .status-line { min-height: 18px; color: #b9d1c0; text-align: center; font: 12px Arial, sans-serif; }
+    #importFile { display: none; }
     @media (max-width: 760px) {
       .screen { padding: 12px; }
+      .menu-card { padding: 34px 20px; }
       .game-screen { padding: 8px; gap: 9px; }
       .table { min-height: 470px; padding: 14px 6px; border-width: 7px; }
       .bottom-panel { grid-template-columns: 1fr; gap: 10px; }
@@ -409,7 +108,6 @@
       .table-label { font-size: 9px; letter-spacing: .2em; }
       .action { min-width: 76px; padding: 9px 8px; }
     }
-
     @media (max-width: 400px) {
       .chip { width: 42px; height: 42px; }
       .chip-tray { gap: 5px; }
@@ -430,10 +128,14 @@
         <span class="info-pill">♣ Dealer steht bei 17</span>
       </div>
       <button id="startButton" class="primary">Spiel starten</button>
-      <p class="menu-note">
-        Spiele mit virtuellen Chips – kein echtes Geld und keine Echtgeld-Einsätze.<br>
-        Dein Spielstand wird lokal in diesem Browser gespeichert.
-      </p>
+      <div class="menu-actions" aria-label="Spielstand verwalten">
+        <button id="saveButton" class="secondary">Spiel speichern</button>
+        <button id="exportButton" class="secondary">Exportieren</button>
+        <button id="importButton" class="secondary">Importieren</button>
+        <input id="importFile" type="file" accept="application/json,.json">
+      </div>
+      <p id="menuStatus" class="menu-note" aria-live="polite">Spielstand wird lokal in diesem Browser gespeichert. Exportiere eine Sicherung, um sie zu übertragen.</p>
+      <p class="menu-note">Nur virtuelle Chips – kein echtes Geld und keine Echtgeld-Einsätze.</p>
     </div>
   </section>
 
@@ -447,48 +149,42 @@
           <button id="resetButton" class="secondary">Neustart</button>
         </div>
       </header>
-
+      <div id="creditStatus" class="credit-status" aria-live="polite"></div>
       <section class="table" aria-label="Blackjack-Tisch">
         <div class="table-label">ROYAL CASINO • BLACKJACK • PAYS 3:2</div>
-
         <div class="hand-area">
           <div class="hand-title">Dealer</div>
           <div id="dealerCards" class="cards"></div>
           <div id="dealerScore" class="score">Punkte: —</div>
         </div>
-
         <div class="divider"></div>
-
         <div class="hand-area">
           <div class="hand-title">Du</div>
           <div id="playerCards" class="cards"></div>
           <div id="playerScore" class="score">Punkte: —</div>
         </div>
-
         <div id="message" class="message hidden" aria-live="polite"></div>
       </section>
-
       <div id="statusLine" class="status-line">Wähle Chips und platziere deinen Einsatz.</div>
-
       <section class="bottom-panel">
         <div class="bet-box">
           <span>Einsatz:</span>
           <span class="bet-value"><span id="bet">0</span> Chips</span>
           <button id="clearBet" class="secondary">Einsatz löschen</button>
         </div>
-
         <div class="chip-tray" aria-label="Chips auswählen">
           <button class="chip" data-value="10" aria-label="10 Chips setzen">10</button>
           <button class="chip" data-value="25" aria-label="25 Chips setzen">25</button>
           <button class="chip" data-value="50" aria-label="50 Chips setzen">50</button>
           <button class="chip" data-value="100" aria-label="100 Chips setzen">100</button>
         </div>
-
         <div class="actions">
           <button id="dealButton" class="action green">Geben</button>
           <button id="hitButton" class="action">Karte</button>
           <button id="standButton" class="action">Halten</button>
           <button id="doubleButton" class="action red">Verdoppeln</button>
+          <button id="creditButton" class="action">Credit aufnehmen</button>
+          <button id="repayButton" class="action">Credit zurückzahlen</button>
         </div>
       </section>
     </main>
@@ -504,6 +200,9 @@
     const playerCards = $("#playerCards");
     const messageBox = $("#message");
     const statusLine = $("#statusLine");
+    const SAVE_KEY = "royal21-save-v1";
+    const CREDIT_AMOUNT = 100;
+    const CREDIT_ROUNDS = 5;
 
     const SUITS = [
       { symbol: "♠", color: "black" },
@@ -513,7 +212,21 @@
     ];
     const RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
 
-    let bankroll = Number(localStorage.getItem("royal21-bankroll")) || 500;
+    function readStoredState() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) return validateState(JSON.parse(raw));
+        const oldBalance = Number(localStorage.getItem("royal21-bankroll"));
+        return { bankroll: Number.isSafeInteger(oldBalance) && oldBalance >= 0 ? oldBalance : 500, loan: null, roundsPlayed: 0 };
+      } catch {
+        return { bankroll: 500, loan: null, roundsPlayed: 0 };
+      }
+    }
+
+    let savedState = readStoredState();
+    let bankroll = savedState.bankroll;
+    let loan = savedState.loan;
+    let roundsPlayed = savedState.roundsPlayed;
     let bet = 0;
     let deck = [];
     let playerHand = [];
@@ -522,21 +235,92 @@
     let dealerHoleHidden = true;
     let canDouble = false;
 
-    function saveBankroll() {
+    function validateState(data) {
+      if (!data || !Number.isSafeInteger(data.bankroll) || data.bankroll < 0) throw new Error("Ungültiger Kontostand");
+      const validRounds = Number.isSafeInteger(data.roundsPlayed) && data.roundsPlayed >= 0 ? data.roundsPlayed : 0;
+      let validLoan = null;
+      if (data.loan !== null && data.loan !== undefined) {
+        if (data.loan.amount !== CREDIT_AMOUNT || !Number.isSafeInteger(data.loan.roundsLeft) || data.loan.roundsLeft < 1 || data.loan.roundsLeft > CREDIT_ROUNDS) throw new Error("Ungültiger Credit");
+        validLoan = { amount: CREDIT_AMOUNT, roundsLeft: data.loan.roundsLeft };
+      }
+      return { bankroll: data.bankroll, loan: validLoan, roundsPlayed: validRounds };
+    }
+
+    function currentState() { return { version: 1, bankroll, loan, roundsPlayed }; }
+
+    function persistState() {
+      const state = currentState();
+      localStorage.setItem(SAVE_KEY, JSON.stringify(state));
       localStorage.setItem("royal21-bankroll", String(bankroll));
       $("#bankroll").textContent = bankroll;
+      updateCreditStatus();
+    }
+
+    function saveGame() {
+      if (roundActive) {
+        $("#menuStatus").textContent = "Während einer laufenden Runde kann nicht gespeichert werden.";
+        return;
+      }
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(currentState()));
+        $("#menuStatus").textContent = "Spielstand gespeichert.";
+      } catch {
+        $("#menuStatus").textContent = "Speichern fehlgeschlagen: Der Browser blockiert den lokalen Speicher.";
+      }
+    }
+
+    function exportGame() {
+      if (roundActive) {
+        $("#menuStatus").textContent = "Bitte beende erst die laufende Runde, bevor du exportierst.";
+        return;
+      }
+      const file = new Blob([JSON.stringify(currentState(), null, 2)], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(file);
+      link.download = "royal21-spielstand.json";
+      link.click();
+      URL.revokeObjectURL(link.href);
+      $("#menuStatus").textContent = "Spielstand als JSON exportiert.";
+    }
+
+    function importGameFile(file) {
+      if (roundActive) {
+        $("#menuStatus").textContent = "Bitte beende erst die laufende Runde, bevor du importierst.";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          const imported = validateState(parsed);
+          if (!confirm("Import ersetzt deinen aktuellen Spielstand. Fortfahren?")) return;
+          bankroll = imported.bankroll;
+          loan = imported.loan;
+          roundsPlayed = imported.roundsPlayed;
+          bet = 0;
+          playerHand = [];
+          dealerHand = [];
+          dealerHoleHidden = true;
+          setMessage("", false);
+          renderHands();
+          persistState();
+          updateControls();
+          $("#menuStatus").textContent = "Spielstand erfolgreich importiert.";
+        } catch {
+          $("#menuStatus").textContent = "Import fehlgeschlagen. Bitte wähle eine gültige Royal-21-JSON-Sicherung.";
+        }
+      };
+      reader.onerror = () => { $("#menuStatus").textContent = "Die Datei konnte nicht gelesen werden."; };
+      reader.readAsText(file);
     }
 
     function createDeck() {
       const cards = [];
       for (let pack = 0; pack < 6; pack++) {
         for (const suit of SUITS) {
-          for (const rank of RANKS) {
-            cards.push({ rank, suit: suit.symbol, color: suit.color });
-          }
+          for (const rank of RANKS) cards.push({ rank, suit: suit.symbol, color: suit.color });
         }
       }
-
       for (let i = cards.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [cards[i], cards[j]] = [cards[j], cards[i]];
@@ -552,74 +336,52 @@
     function handValue(hand) {
       let total = 0;
       let aces = 0;
-
       for (const card of hand) {
-        if (card.rank === "A") {
-          total += 11;
-          aces++;
-        } else if (["K", "Q", "J"].includes(card.rank)) {
-          total += 10;
-        } else {
-          total += Number(card.rank);
-        }
+        if (card.rank === "A") { total += 11; aces++; }
+        else if (["K", "Q", "J"].includes(card.rank)) total += 10;
+        else total += Number(card.rank);
       }
-
-      while (total > 21 && aces > 0) {
-        total -= 10;
-        aces--;
-      }
-
+      while (total > 21 && aces > 0) { total -= 10; aces--; }
       return total;
     }
 
-    function isNatural(hand) {
-      return hand.length === 2 && handValue(hand) === 21;
-    }
+    function isNatural(hand) { return hand.length === 2 && handValue(hand) === 21; }
 
     function renderCard(card, hidden = false) {
       const element = document.createElement("div");
       element.className = "card" + (hidden ? " back" : card.color === "red" ? " red" : "");
-
       if (hidden) {
         element.innerHTML = '<span>♛</span><span class="suit-large">★</span><span class="corner-bottom">♛</span>';
         return element;
       }
-
-      element.innerHTML = `
-        <span>${card.rank}${card.suit}</span>
-        <span class="suit-large">${card.suit}</span>
-        <span class="corner-bottom">${card.rank}${card.suit}</span>
-      `;
+      element.innerHTML = `<span>${card.rank}${card.suit}</span><span class="suit-large">${card.suit}</span><span class="corner-bottom">${card.rank}${card.suit}</span>`;
       return element;
     }
 
     function renderHands(showDealer = !dealerHoleHidden) {
       dealerCards.replaceChildren();
       playerCards.replaceChildren();
-
-      dealerHand.forEach((card, index) => {
-        const hide = dealerHoleHidden && index === 1;
-        dealerCards.appendChild(renderCard(card, hide));
-      });
-
+      dealerHand.forEach((card, index) => dealerCards.appendChild(renderCard(card, dealerHoleHidden && index === 1)));
       playerHand.forEach((card) => playerCards.appendChild(renderCard(card)));
-
       const playerTotal = playerHand.length ? handValue(playerHand) : "—";
-      const dealerTotal = dealerHand.length
-        ? (dealerHoleHidden ? handValue([dealerHand[0]]) + " + ?" : handValue(dealerHand))
-        : "—";
-
+      const dealerTotal = dealerHand.length ? (dealerHoleHidden ? handValue([dealerHand[0]]) + " + ?" : handValue(dealerHand)) : "—";
       $("#playerScore").textContent = `Punkte: ${playerTotal}`;
       $("#dealerScore").textContent = `Punkte: ${dealerTotal}`;
-
-      if (showDealer && dealerHand.length) {
-        $("#dealerScore").textContent = `Punkte: ${handValue(dealerHand)}`;
-      }
+      if (showDealer && dealerHand.length) $("#dealerScore").textContent = `Punkte: ${handValue(dealerHand)}`;
     }
 
     function setMessage(text, visible = true) {
       messageBox.textContent = text;
       messageBox.classList.toggle("hidden", !visible);
+    }
+
+    function updateCreditStatus() {
+      const status = $("#creditStatus");
+      if (!loan) {
+        status.textContent = "Kein offener Credit. Credit: 100 Chips, Rückzahlung innerhalb von 5 abgeschlossenen Runden.";
+      } else {
+        status.textContent = `Offener Credit: ${loan.amount} Chips • noch ${loan.roundsLeft} ${loan.roundsLeft === 1 ? "Runde" : "Runden"} bis zur Rückzahlung. Nicht rechtzeitig zurückgezahlt: alle Chips gehen verloren.`;
+      }
     }
 
     function updateControls() {
@@ -629,12 +391,10 @@
       $("#hitButton").disabled = !roundActive;
       $("#standButton").disabled = !roundActive;
       $("#doubleButton").disabled = !roundActive || !canDouble || bankroll < bet;
-
-      document.querySelectorAll(".chip").forEach((chip) => {
-        chip.disabled = roundActive;
-      });
-
+      document.querySelectorAll(".chip").forEach((chip) => { chip.disabled = roundActive; });
       $("#clearBet").disabled = roundActive || bet === 0;
+      $("#creditButton").disabled = roundActive || loan !== null;
+      $("#repayButton").disabled = roundActive || loan === null || bankroll < loan.amount;
     }
 
     function placeBet(amount) {
@@ -645,20 +405,38 @@
       updateControls();
     }
 
+    function takeCredit() {
+      if (roundActive || loan) return;
+      if (!confirm(`Möchtest du einen virtuellen Credit über ${CREDIT_AMOUNT} Chips aufnehmen? Er muss innerhalb von ${CREDIT_ROUNDS} abgeschlossenen Runden zurückgezahlt werden.`)) return;
+      bankroll += CREDIT_AMOUNT;
+      loan = { amount: CREDIT_AMOUNT, roundsLeft: CREDIT_ROUNDS };
+      persistState();
+      statusLine.textContent = "100 virtuelle Chips gutgeschrieben. Denk an die Rückzahlung binnen 5 Runden.";
+      updateControls();
+    }
+
+    function repayCredit() {
+      if (roundActive || !loan || bankroll < loan.amount) return;
+      bankroll -= loan.amount;
+      loan = null;
+      persistState();
+      setMessage("Credit vollständig zurückgezahlt – gut gemacht!");
+      statusLine.textContent = "Der virtuelle Credit ist zurückgezahlt.";
+      updateControls();
+    }
+
     function startRound() {
       if (roundActive || bet <= 0 || bet > bankroll) return;
-
       bankroll -= bet;
-      saveBankroll();
       playerHand = [drawCard(), drawCard()];
       dealerHand = [drawCard(), drawCard()];
       dealerHoleHidden = true;
       roundActive = true;
       canDouble = true;
       setMessage("", false);
+      persistState();
       renderHands();
       updateControls();
-
       if (isNatural(playerHand) || isNatural(dealerHand)) {
         dealerHoleHidden = false;
         renderHands(true);
@@ -671,7 +449,6 @@
     function settleNaturals() {
       const playerNatural = isNatural(playerHand);
       const dealerNatural = isNatural(dealerHand);
-
       if (playerNatural && dealerNatural) {
         bankroll += bet;
         finishRound("Unentschieden – beide haben Blackjack. Einsatz zurück.");
@@ -689,17 +466,13 @@
       canDouble = false;
       playerHand.push(drawCard());
       renderHands();
-
       const total = handValue(playerHand);
       if (total > 21) {
         dealerHoleHidden = false;
         renderHands(true);
         finishRound("Überkauft! Der Dealer gewinnt.");
-      } else if (total === 21) {
-        stand();
-      } else {
-        statusLine.textContent = `Du hast ${total}. Noch eine Karte oder halten?`;
-      }
+      } else if (total === 21) stand();
+      else statusLine.textContent = `Du hast ${total}. Noch eine Karte oder halten?`;
       updateControls();
     }
 
@@ -707,15 +480,10 @@
       if (!roundActive) return;
       canDouble = false;
       dealerHoleHidden = false;
-
-      while (handValue(dealerHand) < 17) {
-        dealerHand.push(drawCard());
-      }
-
+      while (handValue(dealerHand) < 17) dealerHand.push(drawCard());
       renderHands(true);
       const playerTotal = handValue(playerHand);
       const dealerTotal = handValue(dealerHand);
-
       if (dealerTotal > 21) {
         bankroll += bet * 2;
         finishRound(`Dealer überkauft mit ${dealerTotal}. Du gewinnst ${bet} Chips!`);
@@ -725,35 +493,40 @@
       } else if (playerTotal === dealerTotal) {
         bankroll += bet;
         finishRound(`Unentschieden bei ${playerTotal}. Dein Einsatz kommt zurück.`);
-      } else {
-        finishRound(`Der Dealer gewinnt mit ${dealerTotal} gegen ${playerTotal}.`);
-      }
+      } else finishRound(`Der Dealer gewinnt mit ${dealerTotal} gegen ${playerTotal}.`);
     }
 
     function doubleDown() {
       if (!roundActive || !canDouble || bankroll < bet) return;
-
       bankroll -= bet;
       bet *= 2;
-      saveBankroll();
       canDouble = false;
       playerHand.push(drawCard());
       dealerHoleHidden = false;
       renderHands(true);
-
-      if (handValue(playerHand) > 21) {
-        finishRound("Mit dem Verdoppeln überkauft – der Dealer gewinnt.");
-      } else {
-        stand();
-      }
+      if (handValue(playerHand) > 21) finishRound("Mit dem Verdoppeln überkauft – der Dealer gewinnt.");
+      else stand();
     }
 
     function finishRound(text) {
       roundActive = false;
       canDouble = false;
-      saveBankroll();
-      setMessage(text);
-      statusLine.textContent = "Runde beendet. Setze neue Chips für die nächste Runde.";
+      roundsPlayed++;
+      let resultText = text;
+      if (loan) {
+        loan.roundsLeft--;
+        if (loan.roundsLeft <= 0) {
+          bankroll = 0;
+          bet = 0;
+          loan = null;
+          resultText += " Credit nicht innerhalb von 5 Runden zurückgezahlt: Alle Chips sind verloren.";
+        } else {
+          resultText += ` Credit-Erinnerung: noch ${loan.roundsLeft} ${loan.roundsLeft === 1 ? "Runde" : "Runden"} für die Rückzahlung.`;
+        }
+      }
+      persistState();
+      setMessage(resultText);
+      statusLine.textContent = bankroll === 0 ? "Alle Chips verloren. Du kannst einen neuen virtuellen Credit aufnehmen." : "Runde beendet. Setze neue Chips für die nächste Runde.";
       updateControls();
     }
 
@@ -763,46 +536,50 @@
       screen.classList.add("active");
     }
 
-    $("#startButton").addEventListener("click", () => {
-      showScreen(gameScreen);
-      updateControls();
-    });
-
+    $("#startButton").addEventListener("click", () => { showScreen(gameScreen); updateControls(); });
     $("#menuButton").addEventListener("click", () => showScreen(menuScreen));
+    $("#saveButton").addEventListener("click", saveGame);
+    $("#exportButton").addEventListener("click", exportGame);
+    $("#importButton").addEventListener("click", () => $("#importFile").click());
+    $("#importFile").addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (file) importGameFile(file);
+      event.target.value = "";
+    });
+    $("#creditButton").addEventListener("click", takeCredit);
+    $("#repayButton").addEventListener("click", repayCredit);
 
     $("#resetButton").addEventListener("click", () => {
       if (roundActive) return;
-      if (!confirm("Spielstand wirklich auf 500 Chips zurücksetzen?")) return;
+      if (!confirm("Spielstand wirklich auf 500 Chips zurücksetzen? Ein offener Credit wird ebenfalls gelöscht.")) return;
       bankroll = 500;
       bet = 0;
+      loan = null;
+      roundsPlayed = 0;
       playerHand = [];
       dealerHand = [];
       dealerHoleHidden = true;
       setMessage("", false);
       statusLine.textContent = "Neuer Spielstand – wähle Chips und platziere deinen Einsatz.";
-      saveBankroll();
+      persistState();
       renderHands();
       updateControls();
     });
 
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => placeBet(Number(chip.dataset.value)));
-    });
-
+    document.querySelectorAll(".chip").forEach((chip) => chip.addEventListener("click", () => placeBet(Number(chip.dataset.value))));
     $("#clearBet").addEventListener("click", () => {
       if (roundActive) return;
       bet = 0;
       setMessage("", false);
       updateControls();
     });
-
     $("#dealButton").addEventListener("click", startRound);
     $("#hitButton").addEventListener("click", hit);
     $("#standButton").addEventListener("click", stand);
     $("#doubleButton").addEventListener("click", doubleDown);
 
     deck = createDeck();
-    saveBankroll();
+    persistState();
     renderHands();
     updateControls();
   </script>
